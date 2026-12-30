@@ -105,9 +105,12 @@ main, .row, .storytest { display: grid; grid-template-columns: minmax(0, 1fr); g
   .phone-bar .languages a { padding: 0 6px; gap: 4px; }
 }
 .menu-phone { margin-bottom: 10px; border: var(--border) solid var(--ink); }
-.menu-phone summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+.menu-phone summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
 .menu-phone summary .chevron { transition: rotate 0.15s; }
 .menu-phone[open] summary .chevron { rotate: 180deg; }
+.menu-phone summary .chevron { flex: none; }
+/* On narrow phones the bar has to hold the label, both totals and the arrow. */
+@media (max-width: 429px) { .menu-phone summary { padding-inline: 10px; } .menu-phone summary .totals { font-size: 0.875rem; column-gap: 8px; } }
 .menu-phone nav { border-top: 2px solid var(--ink); padding: 6px 0; }
 .sidebar { display: none; }
 

@@ -29,6 +29,20 @@ test('the page never scrolls sideways, at any width', async ({ page, isMobile })
   }
 });
 
+test('the arrow of the phone menu stays next to its label', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the desktop browsers already go through the phone widths');
+  await page.goto('/es/');
+  const middle = async (selector: string) => {
+    const box = await page.locator(selector).boundingBox();
+    return box ? box.y + box.height / 2 : NaN;
+  };
+  for (const width of [320, 360, 375, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    const distance = (await middle('summary .chevron')) - (await middle('summary > span:first-child'));
+    expect(Math.abs(distance), `at ${width} px`).toBeLessThan(3);
+  }
+});
+
 test('an unknown address shows the 404 page', async ({ page }) => {
   const response = await page.goto('/this-does-not-exist');
   expect(response?.status()).toBe(404);
