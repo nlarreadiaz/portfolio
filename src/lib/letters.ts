@@ -20,7 +20,9 @@ function paint(title: Element): Mask | null {
   if (!pen || !width || !height) return null;
 
   const style = getComputedStyle(title);
-  pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  // Wide windows enlarge the page with CSS zoom, and the font size does not include it.
+  const size = parseFloat(style.fontSize) * (title.currentCSSZoom ?? 1);
+  pen.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
   const ascent = pen.measureText('L').fontBoundingBoxAscent;
   const range = document.createRange();
   const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
