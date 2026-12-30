@@ -1,0 +1,79 @@
+---
+import { facesFor, pipPath, sides } from '../lib/dice';
+import { rays } from '../lib/rays';
+import type { Copy } from '../data/en';
+const { t } = Astro.props as { t: Copy };
+// What you see without JavaScript. With it, the numbers are random on every visit.
+const start = [5, 3];
+---
+
+<div class="art" aria-hidden="true">
+  <svg class="rays" viewBox="0 0 402 600" preserveAspectRatio="xMidYMid slice">
+    <path d={rays(402, 600, 205, 290, 190, 96)} fill="var(--ink)"></path>
+  </svg>
+</div>
+<div class="dice" role="img" aria-label={t.dice.label}>
+  {
+    start.map((top) => {
+      const faces = facesFor(top);
+      return (
+        <div class="die">
+          <div class="view">
+            <div class="cube">
+              {sides.map((side) => (
+                <div class={`face ${side}`}>
+                  <svg viewBox="0 0 100 100"><path data-side={side} d={pipPath(faces[side])} /></svg>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>
+<div class="result needs-js">
+  <p>{t.dice.rolled}&nbsp;<span data-total>{start[0]! + start[1]!}</span></p>
+  <button type="button" data-roll>{t.dice.again}</button>
+</div>
+
+<script>
+  import '../scripts/dice';
+</script>
+
+<style>
+  .rays { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dice { position: absolute; inset: 0; pointer-events: none; }
+  :global(.js) .dice:not([data-ready]) .die { visibility: hidden; }
+  .die { --size: 104px; position: absolute; left: 14%; top: 70px; width: var(--size); height: var(--size); perspective: 1100px; }
+  .die:nth-child(2) { left: 55%; top: 94px; }
+  .view, .cube { width: 100%; height: 100%; transform-style: preserve-3d; }
+  .view { transform: rotateX(-52deg) rotateY(-34deg); }
+  .die:nth-child(2) .view { transform: rotateX(-52deg) rotateY(-58deg); }
+  .cube { position: relative; }
+  .face { position: absolute; inset: 0; border: 5px solid var(--ink); background: var(--bg); transform: var(--turn) translateZ(calc(var(--size) / 2)); }
+  .face svg { width: 100%; height: 100%; }
+  .face path { fill: var(--ink); }
+  .top { --turn: rotateX(90deg); }
+  .bottom { --turn: rotateX(-90deg); }
+  .front { --turn: rotateY(0deg); background: radial-gradient(var(--ink) 1.5px, transparent 1.9px) 0 0 / 7px 7px var(--bg); }
+  .front path { stroke: var(--bg); stroke-width: 6; paint-order: stroke; }
+  .back { --turn: rotateY(180deg); }
+  .left { --turn: rotateY(-90deg); }
+  .right { --turn: rotateY(90deg); }
+  .left, .right { background: var(--ink); }
+  .left path, .right path { fill: var(--bg); }
+  .result { position: absolute; right: 12px; bottom: 12px; display: flex; border: 2px solid var(--ink); background: var(--bg); font-weight: 700; white-space: nowrap; }
+  .result p { display: flex; align-items: center; padding: 0 14px; }
+  button { min-height: 48px; padding: 0 16px; border: 0; background: var(--ink); color: var(--bg); font: inherit; cursor: pointer; }
+  @media (max-width: 359px) {
+    .result { right: 8px; bottom: 8px; font-size: 0.9375rem; }
+    .result p { padding: 0 10px; }
+    button { padding: 0 12px; }
+  }
+  @media (min-width: 1200px) {
+    .die { --size: 150px; left: 38%; top: 78px; }
+    .die:nth-child(2) { left: 20%; top: 298px; }
+    .result { right: 20px; bottom: 20px; }
+  }
+</style>
