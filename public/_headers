@@ -13,7 +13,3 @@
 
 /media/*
   Cache-Control: public, max-age=86400
-
-# The test address must not compete with nlarrea.dev in search results.
-https://portfolio.n-larreadiaz4.workers.dev/*
-  X-Robots-Tag: noindex
