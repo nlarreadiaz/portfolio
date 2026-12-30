@@ -14,7 +14,7 @@ for (const file of globSync('dist/**/*.html')) {
 
 // Cloudflare Web Analytics adds its script to the published pages.
 const analytics = {
-  script: 'https://static.cloudflareinsights.com/beacon.min.js',
+  script: 'https://static.cloudflareinsights.com',
   connect: 'https://cloudflareinsights.com',
 };
 
