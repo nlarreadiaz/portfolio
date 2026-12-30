@@ -64,6 +64,9 @@ const start = [5, 3];
   .left, .right { background: var(--ink); }
   .left path, .right path { fill: var(--bg); }
   .result { position: absolute; right: 12px; bottom: 12px; display: flex; border: 2px solid var(--ink); background: var(--bg); font-weight: 700; white-space: nowrap; }
+  /* The total waits until the dice stop. */
+  :global(.js) .result:not([data-shown]) { visibility: hidden; }
+  .result[data-rolling] p { display: none; }
   .result p { display: flex; align-items: center; padding: 0 14px; }
   button { min-height: 48px; padding: 0 16px; border: 0; background: var(--ink); color: var(--bg); font: inherit; cursor: pointer; }
   @media (max-width: 359px) {
@@ -71,7 +74,10 @@ const start = [5, 3];
     .result p { padding: 0 10px; }
     button { padding: 0 12px; }
   }
-  @media (min-width: 1200px) {
+  @media (max-width: 299px) {
+    .result { left: 8px; flex-direction: column; }
+  }
+  @media (min-width: 900px) {
     .die { --size: 150px; left: 38%; top: 78px; }
     .die:nth-child(2) { left: 20%; top: 298px; }
     .result { right: 20px; bottom: 20px; }
