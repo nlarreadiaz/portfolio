@@ -1,0 +1,61 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** The same page in each language, for search engines. */
+  alternates?: Record<Lang, string>;
+}
+const { lang, title, description, alternates } = Astro.props;
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(Astro.url.pathname);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={url(alternates.en)} />
+          <link rel="alternate" hreflang="es" href={url(alternates.es)} />
+          <link rel="alternate" hreflang="x-default" href={url(alternates.en)} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <Font cssVariable="--font-title" preload />
+    <Font cssVariable="--font-text" preload />
+    {/* Inline on purpose: it must run before the first paint, so nothing flashes. */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+        // Someone who chose Spanish and comes back to "/" goes to "/es/".
+        // Links inside the site are always respected.
+        const inside = document.referrer.startsWith(location.origin + '/');
+        if (location.pathname === '/' && localStorage.getItem('lang') === 'es' && !inside) {
+          location.replace('/es/' + location.hash);
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
