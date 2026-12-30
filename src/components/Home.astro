@@ -13,9 +13,18 @@ import { bugtrackApi, cvFiles, links, type Lang } from '../data/site';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = copy[lang];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Néstor Larrea Díaz',
+  alternateName: 'Néstor Larrea',
+  url: 'https://nlarrea.dev',
+  description: t.meta.description,
+  sameAs: [links.github],
+};
 ---
 
-<Base lang={lang} title={t.meta.title} description={t.meta.description} alternates={home}>
+<Base lang={lang} title={t.meta.title} description={t.meta.description} alternates={home} person={person}>
   <a class="skip" href="#content">{t.ui.skip}</a>
   <div class="page">
     <header class="sidebar">
