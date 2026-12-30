@@ -12,14 +12,20 @@ for (const file of globSync('dist/**/*.html')) {
   }
 }
 
+// Cloudflare Web Analytics adds its script to the published pages.
+const analytics = {
+  script: 'https://static.cloudflareinsights.com/beacon.min.js',
+  connect: 'https://cloudflareinsights.com',
+};
+
 const policy = [
   "default-src 'none'",
-  `script-src 'self' ${[...hashes].sort().join(' ')}`,
+  `script-src 'self' ${analytics.script} ${[...hashes].sort().join(' ')}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${analytics.connect}`,
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
