@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  lang="en"
+  title="Page not found, nlarrea.dev"
+  description="This page does not exist."
+  noindex
+>
+  <main class="lost">
+    <h1>404</h1>
+    <section>
+      <h2>This page does not exist</h2>
+      <p>The link may be old or have a typo.</p>
+      <a class="button primary" href="/">Go to the home page</a>
+    </section>
+    <section lang="es">
+      <h2>Esta página no existe</h2>
+      <p>Puede que el enlace sea antiguo o tenga una errata.</p>
+      <a class="button primary" href="/es/">Ir a la página principal</a>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .lost { max-width: 948px; margin: 0 auto; padding: 24px 12px; gap: 16px; }
+  h1 { font-size: clamp(7rem, 34vw, 16rem); }
+  section { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 18px; border: var(--border) solid var(--ink); }
+  @media (min-width: 700px) {
+    .lost { padding: 40px 24px; grid-template-columns: 1fr 1fr; }
+    h1 { grid-column: 1 / -1; }
+    section { padding: 36px; }
+  }
+</style>
