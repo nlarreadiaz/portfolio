@@ -1,0 +1,36 @@
+---
+import { home } from '../data/copy';
+import type { Lang } from '../data/site';
+const { lang, label } = Astro.props as { lang: Lang; label: string };
+const current = (code: Lang) => (code === lang ? 'true' : undefined);
+---
+
+<div class="languages" role="group" aria-label={label}>
+  <a href={home.en} lang="en" hreflang="en" data-lang="en" aria-current={current('en')} aria-label="EN, English">
+    <svg aria-hidden="true" width="22" height="15" viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"></rect><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"></path><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3.5"></path><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"></path><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"></path></svg>
+    <span>EN</span>
+  </a>
+  <a href={home.es} lang="es" hreflang="es" data-lang="es" aria-current={current('es')} aria-label="ES, español">
+    <svg aria-hidden="true" width="22" height="15" viewBox="0 0 60 40"><rect width="60" height="40" fill="#AA151B"></rect><rect y="10" width="60" height="20" fill="#F1BF00"></rect></svg>
+    <span>ES</span>
+  </a>
+</div>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLElement>('[data-lang]')) {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.dataset.lang!);
+      } catch {}
+    });
+  }
+</script>
+
+<style>
+  .languages { display: flex; border: 2px solid var(--ink); }
+  a {
+    display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 9px;
+    font-size: 0.9375rem; font-weight: 700; text-decoration: none;
+  }
+  a[aria-current] { background: var(--ink); color: var(--bg); }
+</style>

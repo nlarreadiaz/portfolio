@@ -1,0 +1,22 @@
+---
+const { label } = Astro.props as { label: string };
+---
+
+<button type="button" class="theme needs-js" aria-label={label}>
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  import '../scripts/theme';
+</script>
+
+<style>
+  .theme {
+    width: 48px; height: 48px; flex: none; padding: 0;
+    display: grid; place-items: center;
+    border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+</style>

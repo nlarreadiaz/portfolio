@@ -1,0 +1,33 @@
+---
+import StatusIcon from './StatusIcon.astro';
+import { files } from '../data/site';
+import type { Copy } from '../data/en';
+const { t } = Astro.props as { t: Copy };
+---
+
+<nav aria-label={t.ui.files}>
+  <ul>
+    {
+      files.map(({ name, section, status }) => (
+        <li>
+          <a href={`#${section}`}>
+            <StatusIcon status={status} label={status === 'done' ? t.ui.done : t.ui.progress} />
+            <span>{name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul { list-style: none; padding: 0; }
+  a {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 44px; padding: 0 16px;
+    font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+  }
+  a:hover { background: var(--ink); color: var(--bg); --ok: light-dark(#5ccf7f, #1a7f3c); --wip: light-dark(#e0a81c, #8a5f00); }
+  a:focus-visible { outline-offset: -5px; }
+  a:hover:focus-visible { outline-color: var(--bg); }
+</style>
