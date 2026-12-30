@@ -1,0 +1,38 @@
+---
+import type { Copy } from '../data/en';
+const { t } = Astro.props as { t: Copy };
+---
+
+<figure>
+  {/* It has no sound. It starts by itself when seen, except with reduced motion, and can always be paused. */}
+  <video
+    data-demo
+    muted
+    loop
+    playsinline
+    controls
+    preload="none"
+    width="700"
+    height="524"
+    poster="/media/storytest-demo.webp"
+    aria-label={t.storytest.video}
+  >
+    <source src="/media/storytest-demo.mp4" type="video/mp4" />
+  </video>
+  <figcaption>{t.storytest.result}</figcaption>
+</figure>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-demo]');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        video.play().catch(() => {}); // Some browsers block it. The controls are there.
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+  }
+</script>
