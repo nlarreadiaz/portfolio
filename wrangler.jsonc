@@ -1,0 +1,7 @@
+{
+  // Cloudflare serves the files that `npm run build` leaves in dist. There is no server code.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "./dist" }
+}
