@@ -16,7 +16,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html { overflow-x: hidden; background: var(--bg); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -24,6 +24,7 @@ body {
   font-family: var(--font-text);
   font-size: 1.0625rem;
   line-height: 1.5;
+  overflow-x: clip; /* The dice fly in from outside the page. */
 }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 h1, h2 { font-family: var(--font-title); font-weight: 400; }
