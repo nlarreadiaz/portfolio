@@ -33,7 +33,7 @@ const start = [5, 3];
   }
 </div>
 <div class="result needs-js">
-  <p>{t.dice.rolled}&nbsp;<span data-total>{start[0]! + start[1]!}</span></p>
+  <div class="drawer"><p>{t.dice.rolled}&nbsp;<span data-total>{start[0]! + start[1]!}</span></p></div>
   <button type="button" data-roll>{t.dice.again}</button>
 </div>
 
@@ -63,11 +63,21 @@ const start = [5, 3];
   .right { --turn: rotateY(90deg); }
   .left, .right { background: var(--ink); }
   .left path, .right path { fill: var(--bg); }
-  .result { position: absolute; right: 12px; bottom: 12px; display: flex; border: 2px solid var(--ink); background: var(--bg); font-weight: 700; white-space: nowrap; }
-  /* The total waits until the dice stop. */
-  :global(.js) .result:not([data-shown]) { visibility: hidden; }
-  .result[data-rolling] p { display: none; }
-  .result p { display: flex; align-items: center; padding: 0 14px; }
+  .result { position: absolute; right: 12px; bottom: 12px; display: flex; font-weight: 700; white-space: nowrap; }
+  /* The total slides out from behind the button when the dice stop, and back in on a new roll. */
+  .drawer { overflow: hidden; }
+  .result p {
+    display: flex; align-items: center; height: 100%; min-height: 48px; padding: 0 14px;
+    border: 2px solid var(--ink); border-right: 0; background: var(--bg);
+    transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  :global(.js) .result:not([data-shown]) p {
+    transform: translateX(100%); visibility: hidden;
+    transition: transform 0.25s ease-in, visibility 0s 0.25s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .result p, :global(.js) .result:not([data-shown]) p { transition: none; }
+  }
   button { min-height: 48px; padding: 0 16px; border: 0; background: var(--ink); color: var(--bg); font: inherit; cursor: pointer; }
   @media (max-width: 359px) {
     .result { right: 8px; bottom: 8px; font-size: 0.9375rem; }

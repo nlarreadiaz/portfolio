@@ -12,9 +12,8 @@ const randomFace = () => 1 + Math.floor(Math.random() * 6);
 
 function show(sum: number) {
   if (!result || !total) return;
-  result.dataset.shown = '';
-  delete result.dataset.rolling;
   total.textContent = String(sum);
+  result.dataset.shown = ''; // the CSS in Dice.astro slides it out
 }
 
 function roll() {
@@ -34,7 +33,7 @@ function roll() {
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return show(sum);
 
-  result.dataset.rolling = '';
+  delete result.dataset.shown;
   animations = [];
 
   const scale = innerWidth < 900 ? 0.7 : 1;
