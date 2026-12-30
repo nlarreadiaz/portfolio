@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import ThemeButton from '../components/ThemeButton.astro';
+import { cvFiles } from '../data/site';
+---
+
+<Base
+  lang="en"
+  title="Néstor Larrea Díaz, resume and CV"
+  description="Download the resume of Néstor Larrea Díaz, junior backend and QA developer, in English or Spanish."
+>
+  <div class="cv-page">
+    <header class="cv-top">
+      <a class="brand" href="/">nlarrea.dev</a>
+      <ThemeButton label="Change theme" />
+    </header>
+    <main>
+      <h1>Néstor Larrea Díaz</h1>
+      <div class="cards">
+        <section>
+          <h2>Resume</h2>
+          <p>One page, PDF, in English.</p>
+          <a class="button primary" href={cvFiles.en} download data-cv>Download resume</a>
+        </section>
+        <section lang="es">
+          <h2>Currículum</h2>
+          <p>Una página, PDF, en español.</p>
+          <a class="button primary" href={cvFiles.es} download data-cv>Descargar CV</a>
+        </section>
+      </div>
+      <p class="back">
+        <a class="text-link" href="/">See my projects</a>
+        <a class="text-link" href="/es/" lang="es">Ver mis proyectos</a>
+      </p>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .cv-page { max-width: 948px; margin: 0 auto; padding: 14px 12px 24px; }
+  .cv-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  main { gap: 16px; }
+  h1 { font-size: clamp(2.5rem, 11.8vw, 4.75rem); line-height: 1.05; }
+  .cards { display: grid; gap: 10px; }
+  section { display: flex; flex-direction: column; gap: 14px; padding: 22px 18px; border: var(--border) solid var(--ink); }
+  .back { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  @media (min-width: 700px) {
+    .cv-page { padding: 40px 24px 48px; }
+    .cv-top { margin-bottom: 28px; }
+    .brand { font-size: 1.5rem; }
+    main { gap: 28px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+    section { padding: 36px 36px 40px; }
+    section .button { align-self: flex-start; }
+  }
+</style>
