@@ -5,7 +5,7 @@ const { t } = Astro.props as { t: Copy };
 const done = files.filter((file) => file.status === 'done').length;
 ---
 
-<span class="totals"><span class="done">{done} {t.ui.totalDone}</span><span class="wip">{files.length - done} {t.ui.totalProgress}</span></span>
+<span class="totals"><span class="done">{done} {t.ui.totalDone}</span>{done < files.length && <span class="wip">{files.length - done} {t.ui.totalProgress}</span>}</span>
 
 <style>
   .totals { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 0.9375rem; font-weight: 700; }

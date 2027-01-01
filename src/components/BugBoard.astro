@@ -1,0 +1,56 @@
+---
+import { bugtrackApi } from '../data/site';
+import type { Copy } from '../data/en';
+const { t } = Astro.props as { t: Copy };
+const board = t.bugtrack.board;
+---
+
+<section class="panel board needs-js" id="board" aria-labelledby="board-title" data-board={bugtrackApi.url}>
+  <div class="top">
+    <h2 id="board-title">{board.title}</h2>
+    <p>{board.intro}</p>
+  </div>
+  <p data-loading>{board.loading}</p>
+  <p data-failed hidden>{board.failed}</p>
+  <div class="columns" data-columns hidden>
+    {
+      Object.entries(board.columns).map(([status, name]) => (
+        <div data-status={status}>
+          <h3>{name} <span data-count>0</span></h3>
+          <p data-none>{board.none}</p>
+          <ul />
+        </div>
+      ))
+    }
+  </div>
+  <template data-card>
+    <li>
+      <span class="number" data-number></span>
+      <span class="title" data-title></span>
+      <span class="tag" data-storytest>{board.byStorytest}</span>
+    </li>
+  </template>
+</section>
+
+<script>
+  import '../scripts/bug-board';
+</script>
+
+<style>
+  .top { display: flex; flex-direction: column; gap: 6px; }
+  .columns { display: grid; gap: 20px; }
+  .columns[hidden] { display: none; }
+  h3 { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 3px solid var(--ink); }
+  .columns p { margin-top: 10px; font-size: 1rem; }
+  .columns ul { list-style: none; margin-top: 10px; padding: 0; gap: 10px; }
+  li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border: 2px solid var(--ink); }
+  .number { font-size: 0.9375rem; font-weight: 800; }
+  .title { max-width: 100%; overflow-wrap: anywhere; }
+  .tag { padding: 1px 8px; background: var(--ink); color: var(--bg); font-size: 0.875rem; font-weight: 700; }
+  .tag[hidden] { display: none; }
+  @media (min-width: 900px) {
+    /* Both slants follow the panels above and below. */
+    .board { margin-top: -40px; padding-block: 66px 64px; --shape: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%); }
+    .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

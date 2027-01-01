@@ -13,6 +13,7 @@ I am Néstor Larrea, a junior developer in Las Palmas de Gran Canaria looking fo
 - A static site made with [Astro](https://astro.build) and TypeScript. The pages are plain HTML, and they can be read and used without JavaScript.
 - A manga look in black and white. Colour is kept for meaning, such as green for finished projects and yellow for the one in progress.
 - Two dice that roll on every visit, a theme that changes in a circle and an ink trail behind the mouse. Visitors who ask for reduced motion get none of the animations.
+- A live board with the real bugs of this site, and a worm that lets visitors report one. Both use [BugTrack API](https://github.com/nlarreadiaz/bugtrack-api), my own backend in Java.
 - A score of 100 in the four Lighthouse categories on mobile, [measured on the Spanish home page](https://pagespeed.web.dev/analysis/https-nlarrea-dev-es/yxndrxve4tuub261zbedtf?form_factor=mobile) on 30 December 2026.
 
 ## Run it
@@ -45,6 +46,7 @@ npm test
 | [`cv.spec.ts`](tests/cv.spec.ts) | Each language downloads its own CV |
 | [`accessibility.spec.ts`](tests/accessibility.spec.ts) | Accessibility rules, with axe, in both themes |
 | [`dice.spec.ts`](tests/dice.spec.ts) | The dice, and that the total matches what they show |
+| [`bugtrack.spec.ts`](tests/bugtrack.spec.ts) | The form to report a bug and the live board, without touching the real API |
 | [`page.spec.ts`](tests/page.spec.ts) | Theme, screen widths, the 404 page and the site without JavaScript |
 
 GitHub Actions runs them on every push, in Chromium, Firefox, WebKit and an emulated phone.
@@ -63,7 +65,7 @@ TypeScript checks that both languages have the same texts, so a missing translat
 
 ## Publishing
 
-Cloudflare builds and publishes every push to `main`. The site is a set of static files with no server code.
+Cloudflare builds and publishes every push to `main`. The site is a set of static files with no server code. The browser asks BugTrack API for the bugs.
 
 After each build, a script lists the inline scripts of the pages in a Content Security Policy. The browser then blocks any inline script that is not on the list, and any script from a site that the policy does not name.
 

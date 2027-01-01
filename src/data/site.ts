@@ -6,6 +6,7 @@ export const github = 'https://github.com/nlarreadiaz';
 export const links = {
   github,
   storytest: `${github}/storytest-ai`,
+  bugtrack: `${github}/bugtrack-api`,
   dungeons: `${github}/DungeonsAndGambling`,
   source: `${github}/portfolio`,
 };
@@ -21,16 +22,16 @@ export type Status = 'done' | 'progress';
 export const files: { name: string; section: string; status: Status }[] = [
   { name: 'about.md', section: 'about', status: 'done' },
   { name: 'storytest-ai.ts', section: 'storytest', status: 'done' },
-  { name: 'bugtrack-api.java', section: 'bugtrack', status: 'progress' },
+  { name: 'bugtrack-api.java', section: 'bugtrack', status: 'done' },
   { name: 'dungeons-and-gambling.gd', section: 'dungeons', status: 'done' },
   { name: 'experience.md', section: 'experience', status: 'done' },
   { name: 'cv.pdf', section: 'cv', status: 'done' },
   { name: 'contact.json', section: 'contact', status: 'done' },
 ];
 
-// Room for the "Found a bug?" button and the live board.
-// Nothing is shown until the API exists and this is set to true.
+// The "Found a bug?" button and the live board talk to this API (github.com/nlarreadiaz/bugtrack-api).
+// Set enabled to false to hide both.
 export const bugtrackApi = {
-  enabled: false,
+  enabled: true,
   url: 'https://api.nlarrea.dev',
 };

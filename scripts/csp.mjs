@@ -2,6 +2,7 @@
 // browser only runs the scripts that this build made.
 import { createHash } from 'node:crypto';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
+import { bugtrackApi } from '../src/data/site.ts';
 
 const hashes = new Set();
 for (const file of globSync('dist/**/*.html')) {
@@ -25,7 +26,7 @@ const policy = [
   "img-src 'self' data:",
   "font-src 'self'",
   "media-src 'self'",
-  `connect-src 'self' ${analytics.connect}`,
+  `connect-src 'self' ${analytics.connect}${bugtrackApi.enabled ? ` ${bugtrackApi.url}` : ''}`,
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
