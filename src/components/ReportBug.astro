@@ -1,0 +1,85 @@
+---
+import Worm from './Worm.astro';
+import { bugtrackApi } from '../data/site';
+import type { Copy } from '../data/en';
+const { t } = Astro.props as { t: Copy };
+const form = t.bugtrack.form;
+---
+
+{/* Without JavaScript the worm is only a drawing: the script enables the button. */}
+<button type="button" class="report" data-report disabled>
+  <span class="bubble needs-js">{t.bugtrack.report}</span>
+  <Worm />
+</button>
+
+<dialog class="report-dialog" data-report-dialog data-api={bugtrackApi.url} aria-labelledby="report-title">
+  <h2 id="report-title">{form.title}</h2>
+  <form novalidate>
+    <p>{form.intro}</p>
+    <label>{form.name}<input name="title" maxlength="150" autocomplete="off" required /></label>
+    <label>{form.details}<textarea name="description" rows="4" maxlength="5000" required></textarea></label>
+    <label>
+      {form.priority}
+      <select name="priority">
+        {Object.entries(form.priorities).map(([value, text]) => <option value={value} selected={value === 'MEDIUM'}>{text}</option>)}
+      </select>
+    </label>
+    <p class="privacy">{form.privacy}</p>
+    <div role="alert">
+      <p data-error="invalid" hidden>{form.invalid}</p>
+      <p data-error="tooMany" hidden>{form.tooMany}</p>
+      <p data-error="failed" hidden>{form.failed}</p>
+    </div>
+    <button type="submit" class="button primary">
+      <span data-when="ready">{form.send}</span><span data-when="sending" hidden>{form.sending}</span>
+    </button>
+  </form>
+  <div data-sent role="status">
+    <p hidden>{form.sent} <strong data-number></strong>. {form.sentNext}</p>
+  </div>
+  <button type="button" class="button" data-close>{form.close}</button>
+</dialog>
+
+<script>
+  import '../scripts/report-bug';
+</script>
+
+<style>
+  .report {
+    position: absolute; right: 0; bottom: 0; padding: 0;
+    display: flex; flex-direction: column; align-items: flex-end;
+    border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer;
+  }
+  .report:disabled { cursor: default; }
+  .report :global(.worm) { position: static; margin: 0 0 -10px; }
+  .bubble {
+    position: relative; margin: 0 16px 12px 0; padding: 6px 14px;
+    border: 3px solid var(--ink); background: var(--ink); color: var(--bg);
+    width: min-content; font-size: 1rem; line-height: 1.3; font-weight: 800; text-align: center;
+  }
+  .bubble::after {
+    content: ''; position: absolute; top: 100%; right: calc(50% - 9px);
+    border: 9px solid transparent; border-top-color: var(--ink); border-bottom: 0;
+  }
+  @container (max-width: 930px) { .bubble { margin-right: 4px; font-size: 0.9375rem; } }
+  .report:hover .bubble { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .report:focus-visible { outline: 0; }
+  .report:focus-visible .bubble { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .report-dialog {
+    width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto;
+    padding: 24px 20px; border: var(--border) solid var(--ink); background: var(--bg); color: var(--ink);
+  }
+  .report-dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+  form { display: flex; flex-direction: column; gap: 14px; margin: 14px 0 10px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-weight: 800; }
+  input, textarea, select {
+    width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 0;
+    background: var(--bg); color: var(--ink); font: inherit; font-weight: 400;
+  }
+  textarea { resize: vertical; }
+  .privacy { font-size: 0.9375rem; }
+  [role='alert'] p { padding: 8px 12px; border: 2px solid var(--ink); font-weight: 800; }
+  [data-sent] p { margin: 14px 0; }
+  .report-dialog .button { width: 100%; }
+</style>

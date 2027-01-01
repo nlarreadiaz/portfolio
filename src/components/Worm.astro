@@ -1,8 +1,10 @@
 ---
-const { label } = Astro.props as { label: string };
+// Without a label it is only decoration.
+const { label } = Astro.props as { label?: string };
+const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 
-<svg class="worm" role="img" aria-label={label} viewBox="60 14 540 420">
+<svg class="worm" {...a11y} viewBox="60 14 540 420">
 <g fill="none" stroke-linecap="round"><path d="M225 640 C235 500 140 430 175 310 C188 262 215 240 235 205" stroke="var(--ink)" stroke-width="134"></path>
 <path d="M225 640 C235 500 140 430 175 310 C188 262 215 240 235 205" stroke="#ff7a62" stroke-width="122"></path>
 <path d="M225 640 C235 500 140 430 175 310 C188 262 215 240 235 205" stroke="#111111" stroke-width="122" stroke-linecap="butt" stroke-dasharray="5 40"></path>

@@ -40,7 +40,6 @@ for (const lang of ['en', 'es'] satisfies Lang[]) {
     await expect(page.getByRole('link', { name: t.about.email })).toHaveAttribute('href', `mailto:${t.contact.email}`);
     await expect(page.locator('#storytest').getByRole('link')).toHaveAttribute('href', links.storytest);
     await expect(page.locator('#dungeons').getByRole('link')).toHaveAttribute('href', links.dungeons);
-    // The BugTrack repository is private for now, so it must not have a link.
-    await expect(page.locator('#bugtrack').getByRole('link')).toHaveCount(0);
+    await expect(page.locator('#bugtrack').getByRole('link')).toHaveAttribute('href', links.bugtrack);
   });
 }
